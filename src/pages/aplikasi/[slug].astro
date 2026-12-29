@@ -1,0 +1,261 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AppIcon from '../../components/AppIcon.astro';
+import Icon from '../../components/Icon.astro';
+import { APPS, getSiblingApps, type AppCatalogItem } from '../../data/apps';
+
+export function getStaticPaths() {
+  return APPS.map((app) => ({
+    params: { slug: app.slug },
+    props: { app }
+  }));
+}
+
+interface Props {
+  app: AppCatalogItem;
+}
+
+const { app } = Astro.props;
+const siblings = getSiblingApps(app.slug);
+---
+
+<BaseLayout
+  title={`${app.name} — Ruang Otomasi`}
+  description={app.summary}
+  activeNav="aplikasi"
+>
+  <section class="detail-hero">
+    <div class="wadah">
+      <a href="/#aplikasi" class="remah-roti">
+        <Icon name="arrow-left" size={16} />
+        <span>Kembali ke daftar aplikasi</span>
+      </a>
+
+      <div class="detail-hero__grid">
+        <div>
+          <div class="detail-identitas">
+            <AppIcon
+              light={app.icons.light}
+              dark={app.icons.dark}
+              alt={app.icons.alt}
+              size={72}
+              decorative={true}
+            />
+            <div class="detail-identitas__meta">
+              <div>
+                <span class="lencana">{app.index} — {app.category}</span>
+              </div>
+              <h1 class="detail-judul">{app.name}</h1>
+            </div>
+          </div>
+
+          <p class="detail-subjudul">{app.overview}</p>
+
+          <ul class="detail-keluaran" aria-label={`Keluaran utama ${app.name}`}>
+            {app.outputs.map((output) => (
+              <li>{output}</li>
+            ))}
+          </ul>
+        </div>
+
+        <aside
+          class="panel-unduh"
+          data-detail-release={app.slug}
+          data-state="loading"
+          aria-label={`Unduh ${app.name}`}
+        >
+          <div class="panel-unduh__kepala">
+            <div>
+              <p class="panel-unduh__label">Versi terbaru</p>
+              <p class="panel-unduh__versi" data-detail-version aria-live="polite">Memuat…</p>
+            </div>
+            <p class="panel-unduh__tanggal" data-detail-date>—</p>
+          </div>
+
+          <p class="panel-unduh__status" data-detail-status>
+            Memeriksa rilis terbaru dari GitHub…
+          </p>
+
+          <div class="panel-unduh__berkas" data-detail-file hidden></div>
+
+          <div class="panel-unduh__aksi">
+            <a
+              href={app.latestReleasePageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tombol tombol--utama"
+              data-detail-download
+            >
+              <Icon name="download" size={18} />
+              <span>Unduh installer</span>
+            </a>
+          </div>
+
+          <div data-detail-assets hidden></div>
+          <div class="peringatan-galat" role="alert" data-detail-error hidden></div>
+
+          <div class="panel-unduh__tautan-bawah">
+            <a
+              href={app.releasesPageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="panel-unduh__tautan-gh"
+            >
+              <span>Halaman GitHub Releases</span>
+              <Icon name="external" size={14} />
+            </a>
+            <button type="button" class="tombol-teks" data-refresh-releases>
+              <Icon name="refresh" size={14} />
+              <span>Periksa ulang</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="wadah">
+    <section class="detail-bagian">
+      <div>
+        <h2 class="detail-bagian__judul">Tujuan dan manfaat</h2>
+        <p class="detail-bagian__sub">Mengapa alur kerja ini dibantu dengan aplikasi desktop lokal.</p>
+      </div>
+      <div class="detail-bagian__isi">
+        <ul class="daftar-manfaat">
+          {app.benefits.map((benefit) => (
+            <li>
+              <Icon name="check" size={18} />
+              <span>{benefit}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="detail-bagian">
+      <div>
+        <h2 class="detail-bagian__judul">Fitur utama</h2>
+        <p class="detail-bagian__sub">Kemampuan inti yang tersedia di dalam {app.name}.</p>
+      </div>
+      <div class="detail-bagian__isi">
+        <div class="grid-fitur">
+          {app.features.map((feature) => (
+            <div class="fitur-item">
+              <h3 class="fitur-item__judul">{feature.title}</h3>
+              <p class="fitur-item__deskripsi">{feature.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {app.screenshots.length > 0 && (
+      <section class="detail-bagian">
+        <div>
+          <h2 class="detail-bagian__judul">Tampilan aplikasi</h2>
+          <p class="detail-bagian__sub">Cuplikan ruang kerja {app.name}.</p>
+        </div>
+        <div class="detail-bagian__isi">
+          <div class="galeri-tangkap">
+            {app.screenshots.map((shot) => (
+              <figure class="galeri-tangkap__kartu">
+                <img src={shot.src} alt={shot.alt} loading="lazy" decoding="async" />
+                <figcaption class="galeri-tangkap__ket">{shot.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="detail-bagian">
+      <div>
+        <h2 class="detail-bagian__judul">Panduan penggunaan singkat</h2>
+        <p class="detail-bagian__sub">Tiga tahap utama dari bahan mentah hingga dokumen siap edar.</p>
+      </div>
+      <div class="detail-bagian__isi">
+        <div class="grid-langkah">
+          {app.steps.map((step, idx) => (
+            <div class="langkah-item">
+              <span class="langkah-item__nomor">{String(idx + 1).padStart(2, '0')}</span>
+              <h3 class="langkah-item__judul">{step.title}</h3>
+              <p class="langkah-item__isi">{step.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-bagian">
+      <div>
+        <h2 class="detail-bagian__judul">Persyaratan sistem</h2>
+        <p class="detail-bagian__sub">Spesifikasi dan catatan pemasangan pada perangkat Windows.</p>
+      </div>
+      <div class="detail-bagian__isi">
+        <dl class="daftar-syarat">
+          {app.requirements.map((req) => (
+            <div class="syarat-baris">
+              <dt>{req.label}</dt>
+              <dd>{req.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div class="catatan-pasang" role="note">
+          <Icon name="shield" size={20} class="catatan-pasang__ikon" />
+          <div class="catatan-pasang__isi">
+            <p class="catatan-pasang__judul">Catatan Windows SmartScreen</p>
+            <p class="catatan-pasang__teks">
+              Bila Windows menampilkan peringatan <em>Windows protected your PC</em> saat pertama kali memasang, pilih <strong>More info</strong> lalu <strong>Run anyway</strong>. Data hasil pekerjaan di folder Documents tetap aman saat aplikasi diperbarui atau dihapus.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-bagian">
+      <div>
+        <h2 class="detail-bagian__judul">Riwayat pembaruan</h2>
+        <p class="detail-bagian__sub">Catatan versi yang diambil otomatis dari GitHub Releases.</p>
+      </div>
+      <div class="detail-bagian__isi" data-changelog-release={app.slug} aria-live="polite">
+        <div class="kotak-status">
+          <p>Memuat riwayat pembaruan terbaru dari GitHub…</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="seksi seksi--batas">
+    <div class="wadah">
+      <div class="seksi-kepala">
+        <div class="seksi-kepala__teks">
+          <h2 class="seksi-judul">Aplikasi lain dalam ekosistem ini</h2>
+          <p class="seksi-sub">Lihat aplikasi automasi lainnya yang tersedia di Ruang Otomasi.</p>
+        </div>
+        <a href="/#aplikasi" class="tombol tombol--sekunder tombol--kecil">
+          <span>Semua aplikasi</span>
+        </a>
+      </div>
+
+      <div class="grid-saudara">
+        {siblings.map((sibling) => (
+          <a href={`/aplikasi/${sibling.slug}/`} class="kartu-saudara">
+            <AppIcon
+              light={sibling.icons.light}
+              dark={sibling.icons.dark}
+              alt={sibling.icons.alt}
+              size={52}
+              decorative={true}
+            />
+            <div class="kartu-saudara__teks">
+              <span class="kartu-saudara__nama">{sibling.name}</span>
+              <span class="kartu-saudara__desc">{sibling.tagline}</span>
+            </div>
+            <Icon name="arrow-right" size={18} class="ubin-keluarga__panah" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

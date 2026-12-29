@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppIcon from '../components/AppIcon.astro';
+import Icon from '../components/Icon.astro';
+import { APPS } from '../data/apps';
+---
+
+<BaseLayout
+  title="Tentang — Ruang Otomasi"
+  description="Mengenal Ruang Otomasi, portal distribusi aplikasi desktop automasi dengan integrasi GitHub Releases otomatis."
+  activeNav="tentang"
+>
+  <section class="halaman-baca">
+    <div class="wadah">
+      <div class="halaman-baca__kepala">
+        <h1 class="halaman-baca__judul">Satu portal untuk seluruh aplikasi automasi</h1>
+        <p class="halaman-baca__lead">
+          Ruang Otomasi menghimpun aplikasi desktop automasi dalam satu halaman yang rapi agar pengguna dapat mengenal kegunaan tiap aplikasi, memeriksa versi terbaru, dan mengunduh berkas installer tanpa harus mencari tautan rilis satu per satu di GitHub.
+        </p>
+      </div>
+
+      <div class="grid-prinsip">
+        <div class="kartu-prinsip">
+          <h2 class="kartu-prinsip__judul">Mudah dipahami pengguna baru</h2>
+          <p class="kartu-prinsip__teks">
+            Setiap aplikasi dilengkapi penjelasan manfaat, alur penggunaan singkat, persyaratan perangkat, dan panduan pemasangan langkah demi langkah tanpa istilah teknis berlebihan.
+          </p>
+        </div>
+
+        <div class="kartu-prinsip">
+          <h2 class="kartu-prinsip__judul">Unduhan langsung dan otomatis segar</h2>
+          <p class="kartu-prinsip__teks">
+            Nomor versi, tanggal terbit, catatan perubahan, dan berkas installer diambil langsung dari GitHub Releases sehingga pembaruan baru otomatis tampil begitu diterbitkan.
+          </p>
+        </div>
+
+        <div class="kartu-prinsip">
+          <h2 class="kartu-prinsip__judul">Dirancang bekerja luring di desktop</h2>
+          <p class="kartu-prinsip__teks">
+            Seluruh aplikasi berjalan lokal di Windows 10 dan 11 tanpa hak Administrator, menjaga berkas kerja tetap berada di komputer pengguna.
+          </p>
+        </div>
+      </div>
+
+      <div class="seksi-kepala">
+        <div class="seksi-kepala__teks">
+          <h2 class="seksi-judul">Sumber distribusi rilis</h2>
+          <p class="seksi-sub">
+            Seluruh berkas installer disimpan dan didistribusikan secara transparan melalui GitHub Releases resmi masing-masing aplikasi.
+          </p>
+        </div>
+      </div>
+
+      <div class="daftar-sumber-repo">
+        {APPS.map((app) => (
+          <div class="baris-repo">
+            <div class="baris-repo__kiri">
+              <AppIcon
+                light={app.icons.light}
+                dark={app.icons.dark}
+                alt={app.icons.alt}
+                size={40}
+                decorative={true}
+              />
+              <div>
+                <a href={`/aplikasi/${app.slug}/`} class="baris-repo__nama">{app.name}</a>
+                <code class="baris-repo__slug">{app.repoFullName}</code>
+              </div>
+            </div>
+
+            <a
+              href={app.releasesPageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tombol tombol--sekunder tombol--kecil"
+            >
+              <span>Buka GitHub Releases</span>
+              <Icon name="external" size={14} />
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

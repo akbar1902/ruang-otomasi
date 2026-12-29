@@ -1,0 +1,120 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  activeNav: 'beranda' | 'aplikasi' | 'tentang';
+}
+
+const { title, description, activeNav } = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#EFEFED" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ah_tema');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-tema', saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a href="#konten-utama" class="lewati-ke-isi">Langsung ke isi utama</a>
+    <Navbar activeNav={activeNav} />
+    <main id="konten-utama">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      import { initReleases } from '../scripts/releases-client';
+
+      function getEffectiveTheme(): 'light' | 'dark' {
+        const attr = document.documentElement.getAttribute('data-tema');
+        if (attr === 'light' || attr === 'dark') return attr;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+
+      function syncThemeButton(btn: HTMLButtonElement): void {
+        const current = getEffectiveTheme();
+        const nextLabel = current === 'dark' ? 'Beralih ke mode terang' : 'Beralih ke mode gelap';
+        btn.setAttribute('aria-label', nextLabel);
+        btn.setAttribute('title', nextLabel);
+      }
+
+      function initThemeToggle(): void {
+        const btn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+        if (!btn) return;
+        syncThemeButton(btn);
+
+        btn.addEventListener('click', () => {
+          const next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-tema', next);
+          try {
+            localStorage.setItem('ah_tema', next);
+          } catch {
+            // Ignore storage restrictions
+          }
+          syncThemeButton(btn);
+        });
+      }
+
+      function initMobileMenu(): void {
+        const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+        const panel = document.getElementById('menu-mobile');
+        if (!toggle || !panel) return;
+
+        const openIcon = toggle.querySelector<HTMLElement>('.ikon-menu-buka');
+        const closeIcon = toggle.querySelector<HTMLElement>('.ikon-menu-tutup');
+
+        const setOpen = (open: boolean, returnFocus = false) => {
+          toggle.setAttribute('aria-expanded', String(open));
+          toggle.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+          panel.dataset.buka = String(open);
+          panel.hidden = !open;
+          if (openIcon) openIcon.hidden = open;
+          if (closeIcon) closeIcon.hidden = !open;
+          if (!open && returnFocus) toggle.focus();
+        };
+
+        toggle.addEventListener('click', () => {
+          const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+          setOpen(!isOpen);
+        });
+
+        panel.querySelectorAll('[data-menu-link]').forEach((link) => {
+          link.addEventListener('click', () => setOpen(false));
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            setOpen(false, true);
+          }
+        });
+      }
+
+      initThemeToggle();
+      initMobileMenu();
+      initReleases();
+    </script>
+  </body>
+</html>

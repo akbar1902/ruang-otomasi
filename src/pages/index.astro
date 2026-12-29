@@ -1,0 +1,215 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppIcon from '../components/AppIcon.astro';
+import Icon from '../components/Icon.astro';
+import { APPS } from '../data/apps';
+---
+
+<BaseLayout
+  title="Ruang Otomasi — Portal Aplikasi Desktop Automasi"
+  description="Temukan, pelajari, dan unduh installer terbaru Otomasi BRS, Otomasi KCDA, dan Otomasi Podes langsung dari satu portal."
+  activeNav="beranda"
+>
+  <section class="seksi-hero">
+    <div class="wadah hero-grid">
+      <div class="hero-isi">
+        <h1 class="hero-judul">Solusi automasi untuk pekerjaan yang lebih efisien</h1>
+        <p class="hero-deskripsi">
+          Temukan berbagai aplikasi desktop automasi yang dirancang untuk menyederhanakan penyusunan dokumen, menjaga konsistensi data, dan mempercepat pekerjaan harian dari satu tempat.
+        </p>
+
+        <div class="hero-aksi">
+          <a href="#aplikasi" class="tombol tombol--utama">
+            <span>Lihat daftar aplikasi</span>
+            <Icon name="arrow-down" size={16} />
+          </a>
+          <a href="#cara-pasang" class="tombol tombol--sekunder">
+            <span>Panduan pemasangan</span>
+          </a>
+        </div>
+
+        <div class="hero-fakta" aria-label="Karakteristik utama aplikasi">
+          <span class="hero-fakta__item">
+            <Icon name="windows" size={15} />
+            <span>Windows 10 dan 11</span>
+          </span>
+          <span class="hero-fakta__item">
+            <Icon name="offline" size={15} />
+            <span>Berjalan luring</span>
+          </span>
+          <span class="hero-fakta__item">
+            <Icon name="shield" size={15} />
+            <span>Tanpa hak Administrator</span>
+          </span>
+        </div>
+      </div>
+
+      <aside class="panggung-keluarga" aria-label="Ringkasan keluarga aplikasi">
+        <div class="panggung-keluarga__kepala">
+          <span class="panggung-keluarga__judul">Keluarga aplikasi</span>
+          <span>{APPS.length} aplikasi desktop</span>
+        </div>
+
+        <ul class="panggung-keluarga__daftar">
+          {APPS.map((app) => (
+            <li>
+              <a href={`/aplikasi/${app.slug}/`} class="ubin-keluarga">
+                <AppIcon
+                  light={app.icons.light}
+                  dark={app.icons.dark}
+                  alt={app.icons.alt}
+                  size={48}
+                  decorative={true}
+                />
+                <div class="ubin-keluarga__teks">
+                  <div class="ubin-keluarga__baris">
+                    <span class="ubin-keluarga__indeks">{app.index}</span>
+                    <span class="ubin-keluarga__nama">{app.name}</span>
+                  </div>
+                  <span class="ubin-keluarga__sub">{app.category}</span>
+                </div>
+                <div class="ubin-keluarga__kanan">
+                  <span class="versi-cip" data-hero-release={app.slug} data-state="loading">
+                    Memuat…
+                  </span>
+                  <Icon name="arrow-right" size={16} class="ubin-keluarga__panah" />
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="aplikasi" class="seksi">
+    <div class="wadah">
+      <div class="seksi-kepala">
+        <div class="seksi-kepala__teks">
+          <h2 class="seksi-judul">Daftar aplikasi</h2>
+          <p class="seksi-sub">
+            Pilih aplikasi sesuai pekerjaan Anda. Tombol unduh mengarah langsung ke berkas installer terbaru yang diterbitkan di GitHub Releases.
+          </p>
+        </div>
+
+        <button type="button" class="tombol tombol--sekunder tombol--kecil" data-refresh-releases>
+          <Icon name="refresh" size={15} />
+          <span>Periksa versi terbaru</span>
+        </button>
+      </div>
+
+      <div class="grid-katalog">
+        {APPS.map((app) => (
+          <article id={app.slug} class="kartu-app" data-card-release={app.slug} data-state="loading">
+            <div class="kartu-app__atas">
+              <AppIcon
+                light={app.icons.light}
+                dark={app.icons.dark}
+                alt={app.icons.alt}
+                size={64}
+                decorative={true}
+              />
+              <div class="kartu-app__meta-atas">
+                <span class="kartu-app__indeks">{app.index}</span>
+                <span class="lencana">{app.category}</span>
+              </div>
+            </div>
+
+            <h3 class="kartu-app__judul">
+              <a href={`/aplikasi/${app.slug}/`}>{app.name}</a>
+            </h3>
+            <p class="kartu-app__ringkasan">{app.summary}</p>
+
+            <ul class="kartu-app__keluaran" aria-label={`Format keluaran ${app.name}`}>
+              {app.outputs.map((output) => (
+                <li>{output}</li>
+              ))}
+            </ul>
+
+            <ul class="kartu-app__poin">
+              {app.highlights.map((point) => (
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="kartu-unduh">
+              <div class="kartu-versi" data-release-meta aria-live="polite">
+                Memeriksa versi terbaru…
+              </div>
+
+              <div class="kartu-aksi" data-release-actions>
+                <a
+                  href={app.latestReleasePageUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="tombol tombol--utama"
+                  data-download-primary
+                >
+                  <Icon name="download" size={17} />
+                  <span data-btn-label>Unduh installer</span>
+                </a>
+                <a href={`/aplikasi/${app.slug}/`} class="tombol tombol--sekunder">
+                  <span>Lihat detail aplikasi</span>
+                </a>
+              </div>
+
+              <div class="kartu-ekstra" data-release-extra hidden></div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="cara-pasang" class="seksi seksi--batas">
+    <div class="wadah">
+      <div class="seksi-kepala">
+        <div class="seksi-kepala__teks">
+          <h2 class="seksi-judul">Cara memasang di komputer Anda</h2>
+          <p class="seksi-sub">
+            Ketiga aplikasi dikemas sebagai installer mandiri untuk Windows sehingga dapat dipasang tanpa pengaturan teknis.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-langkah">
+        <div class="langkah-item">
+          <span class="langkah-item__nomor">01</span>
+          <h3 class="langkah-item__judul">Unduh berkas installer</h3>
+          <p class="langkah-item__isi">
+            Klik tombol Unduh installer pada aplikasi yang dibutuhkan. Berkas pemasangan berformat .exe akan langsung terunduh dari rilis terbaru.
+          </p>
+        </div>
+
+        <div class="langkah-item">
+          <span class="langkah-item__nomor">02</span>
+          <h3 class="langkah-item__judul">Jalankan dan pilih Pasang</h3>
+          <p class="langkah-item__isi">
+            Klik dua kali berkas installer lalu pilih Pasang. Proses tidak memerlukan hak Administrator, dan pintasan otomatis muncul di Desktop serta Start Menu.
+          </p>
+        </div>
+
+        <div class="langkah-item">
+          <span class="langkah-item__nomor">03</span>
+          <h3 class="langkah-item__judul">Dapatkan pembaruan otomatis</h3>
+          <p class="langkah-item__isi">
+            Saat versi baru tersedia, Anda dapat mengunduhnya kembali dari halaman ini atau memakai pemberitahuan pembaruan bawaan di dalam aplikasi tanpa kehilangan data.
+          </p>
+        </div>
+      </div>
+
+      <div class="catatan-pasang" role="note">
+        <Icon name="shield" size={22} class="catatan-pasang__ikon" />
+        <div class="catatan-pasang__isi">
+          <p class="catatan-pasang__judul">Jika muncul peringatan Windows protected your PC</p>
+          <p class="catatan-pasang__teks">
+            Installer aplikasi ini belum menggunakan sertifikat tanda tangan digital berbayar sehingga Windows SmartScreen dapat menampilkan layar peringatan saat pertama kali dijalankan. Pilih <strong>More info</strong> lalu klik <strong>Run anyway</strong> untuk melanjutkan pemasangan.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

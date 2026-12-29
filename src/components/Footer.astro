@@ -1,0 +1,52 @@
+---
+import { APPS } from '../data/apps';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="kaki-situs">
+  <div class="wadah">
+    <div class="kaki-grid">
+      <div class="kaki-merek">
+        <a href="/" class="merek" aria-label="Ruang Otomasi — Beranda">
+          <svg class="merek__ikon" width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="10.5" height="10.5" rx="3" fill="currentColor" />
+            <rect x="15.5" y="2" width="10.5" height="10.5" rx="3" fill="var(--aksen-cerah)" />
+            <rect x="2" y="15.5" width="10.5" height="10.5" rx="3" fill="currentColor" />
+            <rect x="15.5" y="15.5" width="10.5" height="10.5" rx="3" fill="currentColor" />
+          </svg>
+          <span>Ruang Otomasi</span>
+        </a>
+        <p class="kaki-deskripsi">
+          Portal informasi dan distribusi aplikasi desktop automasi dengan pembaruan versi otomatis dari GitHub Releases.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="kaki-kolom__judul">Aplikasi</h2>
+        <ul class="kaki-daftar">
+          {APPS.map((app) => (
+            <li>
+              <a href={`/aplikasi/${app.slug}/`}>{app.name}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="kaki-kolom__judul">Portal</h2>
+        <ul class="kaki-daftar">
+          <li><a href="/">Beranda</a></li>
+          <li><a href="/#aplikasi">Daftar aplikasi</a></li>
+          <li><a href="/#cara-pasang">Panduan pemasangan</a></li>
+          <li><a href="/tentang/">Tentang</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="kaki-bawah">
+      <p>© {year} Ruang Otomasi</p>
+      <p>Berkas installer didistribusikan langsung melalui GitHub Releases</p>
+    </div>
+  </div>
+</footer>

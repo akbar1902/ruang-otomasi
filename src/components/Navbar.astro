@@ -1,0 +1,112 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  activeNav: 'beranda' | 'aplikasi' | 'tentang';
+}
+
+const { activeNav } = Astro.props;
+
+const navItems = [
+  { id: 'beranda', label: 'Beranda', href: '/' },
+  { id: 'aplikasi', label: 'Aplikasi', href: '/#aplikasi' },
+  { id: 'tentang', label: 'Tentang', href: '/tentang/' }
+] as const;
+---
+
+<header class="bilah-nav">
+  <div class="wadah bilah-nav__dalam">
+    <a href="/" class="merek" aria-label="Ruang Otomasi — Beranda">
+      <svg class="merek__ikon" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="10.5" height="10.5" rx="3" fill="currentColor" />
+        <rect x="15.5" y="2" width="10.5" height="10.5" rx="3" fill="var(--aksen-cerah)" />
+        <rect x="2" y="15.5" width="10.5" height="10.5" rx="3" fill="currentColor" />
+        <rect x="15.5" y="15.5" width="10.5" height="10.5" rx="3" fill="currentColor" />
+      </svg>
+      <span>Ruang Otomasi</span>
+    </a>
+
+    <nav aria-label="Navigasi utama">
+      <ul class="nav-tautan">
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="nav-tautan__item"
+              aria-current={activeNav === item.id ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="nav-kanan">
+      <button
+        type="button"
+        class="tombol-ikon"
+        data-theme-toggle
+        aria-label="Ubah tema tampilan"
+        title="Ubah tema tampilan"
+      >
+        <span class="ikon-tema-terang"><Icon name="moon" size={16} /></span>
+        <span class="ikon-tema-gelap"><Icon name="sun" size={16} /></span>
+      </button>
+
+      <button
+        type="button"
+        class="tombol-ikon tombol-menu-mobile"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="menu-mobile"
+        aria-label="Buka menu navigasi"
+      >
+        <span class="ikon-menu-buka"><Icon name="menu" size={18} /></span>
+        <span class="ikon-menu-tutup" hidden><Icon name="close" size={18} /></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="menu-mobile" class="panel-menu-mobile" data-buka="false" hidden>
+    <nav aria-label="Navigasi seluler">
+      <ul class="panel-menu-mobile__daftar">
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="panel-menu-mobile__tautan"
+              aria-current={activeNav === item.id ? 'page' : undefined}
+              data-menu-link
+            >
+              <span>{item.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .ikon-tema-gelap {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-tema="light"])) .ikon-tema-terang {
+      display: none;
+    }
+    :global(:root:not([data-tema="light"])) .ikon-tema-gelap {
+      display: inline-flex;
+    }
+  }
+
+  :global(:root[data-tema="dark"]) .ikon-tema-terang {
+    display: none;
+  }
+
+  :global(:root[data-tema="dark"]) .ikon-tema-gelap {
+    display: inline-flex;
+  }
+</style>

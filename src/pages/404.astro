@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout
+  title="Halaman tidak ditemukan — Ruang Otomasi"
+  description="Halaman yang Anda cari tidak tersedia di Ruang Otomasi."
+  activeNav="beranda"
+>
+  <section class="halaman-baca">
+    <div class="wadah">
+      <div class="halaman-baca__kepala">
+        <h1 class="halaman-baca__judul">Halaman tidak ditemukan</h1>
+        <p class="halaman-baca__lead">
+          Tautan yang Anda buka mungkin sudah dipindahkan atau tidak tersedia. Kembali ke beranda untuk melihat seluruh aplikasi automasi yang tersedia.
+        </p>
+        <div class="hero-aksi">
+          <a href="/" class="tombol tombol--utama">
+            <Icon name="arrow-left" size={16} />
+            <span>Kembali ke beranda</span>
+          </a>
+          <a href="/#aplikasi" class="tombol tombol--sekunder">
+            <span>Lihat daftar aplikasi</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

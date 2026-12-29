@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Otomasi BRS</title>
+  <defs>
+    <radialGradient id="tileLight" gradientUnits="userSpaceOnUse" cx="118" cy="108" r="134" fx="108" fy="92">
+      <stop offset="0%" stop-color="#E6662B"/>
+      <stop offset="60%" stop-color="#D9551A"/>
+      <stop offset="86%" stop-color="#C24610"/>
+      <stop offset="100%" stop-color="#A63A0B"/>
+    </radialGradient>
+  </defs>
+  <rect x="4" y="4" width="248" height="248" rx="56" fill="#F7F6F2" stroke="#DEDBD2" stroke-width="3"/>
+  <g transform="translate(128 128) scale(0.74) translate(-128 -128)" fill="url(#tileLight)">
+    <path d="M118.93 37.87 A9.81 9.81 0 0 1 137.07 37.87 C150.93 78.19 177.81 105.07 218.13 118.93 A9.81 9.81 0 0 1 218.13 137.07 C177.81 150.93 150.93 177.81 137.07 218.13 A9.81 9.81 0 0 1 118.93 218.13 C105.07 177.81 78.19 150.93 37.87 137.07 A9.81 9.81 0 0 1 37.87 118.93 C78.19 105.07 105.07 78.19 118.93 37.87 Z"/>
+  </g>
+</svg>

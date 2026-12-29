@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Otomasi KCDA</title>
+  <defs>
+    <radialGradient id="tileDark" gradientUnits="userSpaceOnUse" cx="118" cy="108" r="132" fx="108" fy="92">
+      <stop offset="0%" stop-color="#F6844E"/>
+      <stop offset="56%" stop-color="#EC6B2F"/>
+      <stop offset="84%" stop-color="#C04712"/>
+      <stop offset="100%" stop-color="#802A06"/>
+    </radialGradient>
+  </defs>
+  <rect x="4" y="4" width="248" height="248" rx="56" fill="#181816" stroke="#2E2E2A" stroke-width="3"/>
+  <g transform="translate(128 128) scale(0.72) translate(-128 -128)" fill="url(#tileDark)">
+    <path d="M 32 76 C 32 60, 45 48, 62 49 C 88 51, 108 60, 118 76 C 119.5 78.4, 120 81, 120 84 L 120 198 C 120 207, 111 213, 103 209 C 89 202, 72 199, 53 199 C 41 199, 32 189, 32 177 Z"/><path d="M 224 76 C 224 60, 211 48, 194 49 C 168 51, 148 60, 138 76 C 136.5 78.4, 136 81, 136 84 L 136 198 C 136 207, 145 213, 153 209 C 167 202, 184 199, 203 199 C 215 199, 224 189, 224 177 Z"/>
+  </g>
+</svg>
