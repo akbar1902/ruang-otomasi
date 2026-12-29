@@ -112,8 +112,43 @@ const { title, description, activeNav } = Astro.props;
         });
       }
 
+      function initStudioSwitcher(): void {
+        const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-studio-tab]'));
+        const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-studio-panel]'));
+        if (tabs.length === 0 || panels.length === 0) return;
+
+        const activate = (slug: string, moveFocus = false) => {
+          tabs.forEach((tab) => {
+            const active = tab.dataset.studioTab === slug;
+            tab.setAttribute('aria-selected', String(active));
+            tab.tabIndex = active ? 0 : -1;
+            if (active && moveFocus) tab.focus();
+          });
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.studioPanel !== slug;
+          });
+        };
+
+        tabs.forEach((tab, index) => {
+          tab.addEventListener('click', () => {
+            const slug = tab.dataset.studioTab;
+            if (slug) activate(slug);
+          });
+
+          tab.addEventListener('keydown', (event) => {
+            if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+            event.preventDefault();
+            const delta = event.key === 'ArrowRight' ? 1 : -1;
+            const nextIndex = (index + delta + tabs.length) % tabs.length;
+            const nextSlug = tabs[nextIndex]?.dataset.studioTab;
+            if (nextSlug) activate(nextSlug, true);
+          });
+        });
+      }
+
       initThemeToggle();
       initMobileMenu();
+      initStudioSwitcher();
       initReleases();
     </script>
   </body>

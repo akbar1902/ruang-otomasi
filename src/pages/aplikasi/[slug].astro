@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AppIcon from '../../components/AppIcon.astro';
+import AppSpecimen from '../../components/AppSpecimen.astro';
 import Icon from '../../components/Icon.astro';
 import { APPS, getSiblingApps, type AppCatalogItem } from '../../data/apps';
 
@@ -28,7 +29,7 @@ const siblings = getSiblingApps(app.slug);
     <div class="wadah">
       <a href="/#aplikasi" class="remah-roti">
         <Icon name="arrow-left" size={16} />
-        <span>Kembali ke daftar aplikasi</span>
+        <span>Daftar aplikasi</span>
       </a>
 
       <div class="detail-hero__grid">
@@ -42,8 +43,9 @@ const siblings = getSiblingApps(app.slug);
               decorative={true}
             />
             <div class="detail-identitas__meta">
-              <div>
-                <span class="lencana">{app.index} — {app.category}</span>
+              <div class="baris-app__meta-baris">
+                <span class="baris-app__indeks">{app.index}</span>
+                <span class="baris-app__kategori">{app.category}</span>
               </div>
               <h1 class="detail-judul">{app.name}</h1>
             </div>
@@ -51,11 +53,17 @@ const siblings = getSiblingApps(app.slug);
 
           <p class="detail-subjudul">{app.overview}</p>
 
-          <ul class="detail-keluaran" aria-label={`Keluaran utama ${app.name}`}>
+          <ul class="detail-keluaran" aria-label={`Format keluaran ${app.name}`}>
             {app.outputs.map((output) => (
               <li>{output}</li>
             ))}
           </ul>
+
+          {app.screenshots.length === 0 && (
+            <div class="detail-spesimen">
+              <AppSpecimen motif={app.motif} variant="card" />
+            </div>
+          )}
         </div>
 
         <aside
@@ -101,7 +109,7 @@ const siblings = getSiblingApps(app.slug);
               rel="noopener noreferrer"
               class="panel-unduh__tautan-gh"
             >
-              <span>Halaman GitHub Releases</span>
+              <span>GitHub Releases</span>
               <Icon name="external" size={14} />
             </a>
             <button type="button" class="tombol-teks" data-refresh-releases>
@@ -116,10 +124,7 @@ const siblings = getSiblingApps(app.slug);
 
   <div class="wadah">
     <section class="detail-bagian">
-      <div>
-        <h2 class="detail-bagian__judul">Tujuan dan manfaat</h2>
-        <p class="detail-bagian__sub">Mengapa alur kerja ini dibantu dengan aplikasi desktop lokal.</p>
-      </div>
+      <h2 class="detail-bagian__judul">Manfaat utama</h2>
       <div class="detail-bagian__isi">
         <ul class="daftar-manfaat">
           {app.benefits.map((benefit) => (
@@ -133,10 +138,7 @@ const siblings = getSiblingApps(app.slug);
     </section>
 
     <section class="detail-bagian">
-      <div>
-        <h2 class="detail-bagian__judul">Fitur utama</h2>
-        <p class="detail-bagian__sub">Kemampuan inti yang tersedia di dalam {app.name}.</p>
-      </div>
+      <h2 class="detail-bagian__judul">Fitur</h2>
       <div class="detail-bagian__isi">
         <div class="grid-fitur">
           {app.features.map((feature) => (
@@ -151,10 +153,7 @@ const siblings = getSiblingApps(app.slug);
 
     {app.screenshots.length > 0 && (
       <section class="detail-bagian">
-        <div>
-          <h2 class="detail-bagian__judul">Tampilan aplikasi</h2>
-          <p class="detail-bagian__sub">Cuplikan ruang kerja {app.name}.</p>
-        </div>
+        <h2 class="detail-bagian__judul">Tampilan aplikasi</h2>
         <div class="detail-bagian__isi">
           <div class="galeri-tangkap">
             {app.screenshots.map((shot) => (
@@ -169,10 +168,7 @@ const siblings = getSiblingApps(app.slug);
     )}
 
     <section class="detail-bagian">
-      <div>
-        <h2 class="detail-bagian__judul">Panduan penggunaan singkat</h2>
-        <p class="detail-bagian__sub">Tiga tahap utama dari bahan mentah hingga dokumen siap edar.</p>
-      </div>
+      <h2 class="detail-bagian__judul">Cara menggunakan</h2>
       <div class="detail-bagian__isi">
         <div class="grid-langkah">
           {app.steps.map((step, idx) => (
@@ -187,10 +183,7 @@ const siblings = getSiblingApps(app.slug);
     </section>
 
     <section class="detail-bagian">
-      <div>
-        <h2 class="detail-bagian__judul">Persyaratan sistem</h2>
-        <p class="detail-bagian__sub">Spesifikasi dan catatan pemasangan pada perangkat Windows.</p>
-      </div>
+      <h2 class="detail-bagian__judul">Persyaratan sistem</h2>
       <div class="detail-bagian__isi">
         <dl class="daftar-syarat">
           {app.requirements.map((req) => (
@@ -204,9 +197,9 @@ const siblings = getSiblingApps(app.slug);
         <div class="catatan-pasang" role="note">
           <Icon name="shield" size={20} class="catatan-pasang__ikon" />
           <div class="catatan-pasang__isi">
-            <p class="catatan-pasang__judul">Catatan Windows SmartScreen</p>
+            <p class="catatan-pasang__judul">Muncul layar Windows protected your PC?</p>
             <p class="catatan-pasang__teks">
-              Bila Windows menampilkan peringatan <em>Windows protected your PC</em> saat pertama kali memasang, pilih <strong>More info</strong> lalu <strong>Run anyway</strong>. Data hasil pekerjaan di folder Documents tetap aman saat aplikasi diperbarui atau dihapus.
+              Pilih <strong>More info</strong> lalu <strong>Run anyway</strong>. Data hasil pekerjaan di folder Documents tidak ikut terhapus saat aplikasi diperbarui atau dicopot.
             </p>
           </div>
         </div>
@@ -214,25 +207,19 @@ const siblings = getSiblingApps(app.slug);
     </section>
 
     <section class="detail-bagian">
-      <div>
-        <h2 class="detail-bagian__judul">Riwayat pembaruan</h2>
-        <p class="detail-bagian__sub">Catatan versi yang diambil otomatis dari GitHub Releases.</p>
-      </div>
+      <h2 class="detail-bagian__judul">Riwayat pembaruan</h2>
       <div class="detail-bagian__isi" data-changelog-release={app.slug} aria-live="polite">
         <div class="kotak-status">
-          <p>Memuat riwayat pembaruan terbaru dari GitHub…</p>
+          <p>Memuat riwayat pembaruan dari GitHub…</p>
         </div>
       </div>
     </section>
   </div>
 
-  <section class="seksi seksi--batas">
+  <section class="seksi seksi--batas tanda-cetak">
     <div class="wadah">
       <div class="seksi-kepala">
-        <div class="seksi-kepala__teks">
-          <h2 class="seksi-judul">Aplikasi lain dalam ekosistem ini</h2>
-          <p class="seksi-sub">Lihat aplikasi automasi lainnya yang tersedia di Ruang Otomasi.</p>
-        </div>
+        <h2 class="seksi-judul">Aplikasi lainnya</h2>
         <a href="/#aplikasi" class="tombol tombol--sekunder tombol--kecil">
           <span>Semua aplikasi</span>
         </a>
@@ -252,7 +239,7 @@ const siblings = getSiblingApps(app.slug);
               <span class="kartu-saudara__nama">{sibling.name}</span>
               <span class="kartu-saudara__desc">{sibling.tagline}</span>
             </div>
-            <Icon name="arrow-right" size={18} class="ubin-keluarga__panah" />
+            <Icon name="arrow-right" size={18} class="panah-halus" />
           </a>
         ))}
       </div>

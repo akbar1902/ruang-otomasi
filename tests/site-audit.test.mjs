@@ -55,7 +55,9 @@ test('built site has all expected pages, zero broken local assets, and zero inst
     /Membalong/i,
     /Selat\s*Nasik/i,
     /bps\.go\.id/i,
-    /Lorem\s+ipsum/i
+    /Lorem\s+ipsum/i,
+    /siap\s+edar/i,
+    /\bluring\b/i
   ];
 
   for (const file of htmlFiles) {

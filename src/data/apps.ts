@@ -28,6 +28,7 @@ export interface AppCatalogItem {
   name: string;
   shortName: string;
   category: string;
+  flowLabel: string;
   tagline: string;
   summary: string;
   overview: string;
@@ -51,9 +52,12 @@ export interface AppCatalogItem {
   apiReleasesUrl: string;
 }
 
-function withRepoMeta<T extends Omit<AppCatalogItem, 'repoUrl' | 'repoFullName' | 'releasesPageUrl' | 'latestReleasePageUrl' | 'apiReleasesUrl'>>(
-  app: T
-): AppCatalogItem {
+function withRepoMeta<
+  T extends Omit<
+    AppCatalogItem,
+    'repoUrl' | 'repoFullName' | 'releasesPageUrl' | 'latestReleasePageUrl' | 'apiReleasesUrl'
+  >
+>(app: T): AppCatalogItem {
   const repoConfig = repositories[app.slug];
   const parsed = parseRepoSlug(repoConfig.repoUrl);
   return {
@@ -72,75 +76,76 @@ export const APPS: AppCatalogItem[] = [
     slug: 'otomasi-brs',
     name: 'Otomasi BRS',
     shortName: 'BRS',
-    category: 'Rilis berkala',
-    tagline: 'Penyusunan paket rilis bulanan dari satu berkas Excel',
+    category: 'Rilis bulanan',
+    flowLabel: 'Excel → PDF 12 hal., Infografis, PPTX',
+    tagline: 'Susun paket rilis bulanan dari satu berkas Excel',
     summary:
-      'Mengolah berkas Excel bahan rilis menjadi publikasi PDF siap edar, infografis, bahan tayang presentasi, dan paket InDesign dalam satu alur kerja.',
+      'Ubah berkas Excel bahan rilis menjadi publikasi PDF 12 halaman siap rilis, infografis, bahan tayang PPTX, dan paket InDesign.',
     overview:
-      'Otomasi BRS menyederhanakan proses penyusunan publikasi rilis berkala tanpa perlu menyunting dokumen satu per satu secara manual. Cukup unggah berkas Excel bahan rilis, periksa pratinjau langsung di layar, lalu hasilkan publikasi PDF, paket InDesign, infografis, teks narasi, dan bahan tayang presentasi sekaligus.',
+      'Unggah satu berkas Excel bahan rilis, periksa pratinjau langsung di layar, lalu hasilkan publikasi PDF siap rilis, infografis, bahan tayang PPTX, teks narasi, dan paket InDesign sekaligus.',
     highlights: [
-      'Menyusun publikasi PDF 12 halaman dan narasi secara otomatis dari berkas Excel',
-      'Menghasilkan infografis (JPG dan PDF vektor) serta bahan tayang PPTX',
-      'Menyesuaikan teks, warna tema, dan desain sampul dengan pratinjau langsung'
+      'Publikasi PDF 12 halaman dan narasi otomatis dari berkas Excel',
+      'Infografis (JPG & PDF vektor) plus bahan tayang PPTX',
+      'Sunting teks, warna tema, dan sampul dengan pratinjau langsung'
     ],
     outputs: ['PDF 12 hal.', 'Infografis', 'PPTX', 'IDML'],
     benefits: [
-      'Memangkas waktu penyusunan naskah, tabel, grafik, dan tata letak setiap periode rilis.',
-      'Menjaga konsistensi format publikasi tanpa harus menggunakan Adobe InDesign.',
-      'Menyimpan draf isian secara otomatis sehingga pekerjaan dapat dilanjutkan kapan saja.'
+      'Mengurangi pekerjaan berulang saat menyusun naskah, tabel, grafik, dan tata letak setiap bulan.',
+      'Menjaga tata letak publikasi tetap konsisten tanpa harus membuka Adobe InDesign.',
+      'Menyimpan draf isian otomatis sehingga pekerjaan bisa dilanjutkan kapan saja.'
     ],
     features: [
       {
         title: 'Publikasi PDF dan paket InDesign',
         description:
-          'Menghasilkan berkas PDF 12 halaman yang langsung siap dibagikan beserta paket .idml dan folder tautan gambar bila perlu sentuhan lanjutan di InDesign.'
+          'Menghasilkan PDF 12 halaman siap rilis beserta paket .idml dan folder tautan gambar bila perlu penyuntingan lanjutan di InDesign.'
       },
       {
         title: 'Infografis dan bahan tayang PPTX',
         description:
-          'Membuat infografis resolusi cetak dalam format JPG dan PDF vektor, serta memperbarui slide presentasi PowerPoint lengkap dengan data grafik di dalamnya.'
+          'Membuat infografis resolusi cetak (JPG dan PDF vektor) sekaligus memperbarui slide PowerPoint lengkap dengan data grafiknya.'
       },
       {
-        title: 'Pratinjau dan penyuntingan langsung',
+        title: 'Pratinjau dan sunting langsung',
         description:
-          'Seluruh paragraf narasi dapat diubah langsung di aplikasi dengan pratinjau halaman yang ikut diperbarui otomatis, termasuk dukungan kode QR tautan rilis.'
+          'Semua paragraf narasi bisa diubah langsung di aplikasi dengan pratinjau yang ikut diperbarui, termasuk pemasangan kode QR tautan rilis.'
       },
       {
-        title: 'Pengaturan sampul dan warna tema',
+        title: 'Sampul dan warna tema',
         description:
-          'Mendukung penggantian desain sampul depan maupun belakang, penyesuaian warna aksen template, serta pembaruan template awal tahun.'
+          'Ganti desain sampul depan atau belakang, atur warna aksen template, dan perbarui template awal tahun tanpa bongkar kode.'
       },
       {
         title: 'Pembaruan otomatis di aplikasi',
         description:
-          'Aplikasi memeriksa versi terbaru saat dibuka dan menawarkan pemasangan pembaruan langsung tanpa menghapus berkas hasil sebelumnya.'
+          'Mengecek versi baru di GitHub Releases saat aplikasi dibuka dan memasang pembaruan tanpa menghapus hasil sebelumnya.'
       }
     ],
     steps: [
       {
-        title: 'Unggah berkas bahan rilis',
-        description: 'Pilih atau seret berkas Excel (.xls atau .xlsx) bahan rilis ke dalam jendela aplikasi.'
+        title: 'Unggah berkas Excel',
+        description: 'Pilih atau seret berkas Excel (.xls atau .xlsx) bahan rilis ke jendela aplikasi.'
       },
       {
-        title: 'Periksa isian dan pratinjau',
-        description: 'Sesuaikan nomor rilis, tanggal, narasi, atau desain sampul sambil memantau pratinjau publikasi dan infografis di sisi kanan.'
+        title: 'Cek isian dan pratinjau',
+        description: 'Sesuaikan nomor rilis, tanggal, narasi, atau sampul sambil melihat pratinjau publikasi dan infografis.'
       },
       {
-        title: 'Buat dan simpan hasil',
-        description: 'Klik Buat rilis untuk menghasilkan publikasi PDF, paket IDML, infografis, teks narasi, dan arsip ZIP di folder Documents.'
+        title: 'Buat paket rilis',
+        description: 'Klik Buat rilis untuk menyimpan PDF siap rilis, paket IDML, infografis, teks narasi, dan arsip ZIP ke folder Documents.'
       }
     ],
     requirements: [
       { label: 'Sistem operasi', value: 'Windows 10 atau Windows 11 (64-bit)' },
-      { label: 'Pemasangan', value: 'Tanpa hak Administrator, tanpa perlu memasang Python atau Adobe InDesign' },
-      { label: 'Koneksi internet', value: 'Bekerja luring di komputer lokal; internet hanya untuk mengecek pembaruan' },
-      { label: 'Perangkat lunak opsional', value: 'Microsoft PowerPoint untuk pratinjau slide PPT; Adobe InDesign jika ingin ekspor ulang lewat InDesign' }
+      { label: 'Pemasangan', value: 'Tanpa hak Administrator, tanpa Python, tanpa Adobe InDesign' },
+      { label: 'Koneksi internet', value: 'Bekerja offline; internet hanya untuk cek pembaruan aplikasi' },
+      { label: 'Opsional', value: 'Microsoft PowerPoint untuk pratinjau slide; Adobe InDesign bila ingin ekspor ulang lewat InDesign' }
     ],
     screenshots: [],
     icons: {
       light: '/icons/brs-light.svg',
       dark: '/icons/brs-dark.svg',
-      alt: 'Ikon aplikasi Otomasi BRS berbentuk bintang empat sudut membulat'
+      alt: 'Ikon Otomasi BRS'
     },
     motif: 'brs'
   }),
@@ -149,74 +154,75 @@ export const APPS: AppCatalogItem[] = [
     slug: 'otomasi-kcda',
     name: 'Otomasi KCDA',
     shortName: 'KCDA',
-    category: 'Publikasi wilayah',
-    tagline: 'Penyusunan seri buku Kecamatan Dalam Angka tanpa InDesign',
+    category: 'Publikasi kecamatan',
+    flowLabel: 'Data per sumber → Seri buku PDF A5',
+    tagline: 'Susun seri buku Kecamatan Dalam Angka tanpa InDesign',
     summary:
-      'Menyusun seri buku publikasi Kecamatan Dalam Angka dari buku edisi tahun sebelumnya dan data terbaru secara langsung ke PDF tanpa InDesign.',
+      'Susun seri buku Kecamatan Dalam Angka langsung ke PDF dari buku edisi tahun lalu dan data terbaru, tanpa InDesign.',
     overview:
-      'Otomasi KCDA membantu menyusun publikasi tahunan Kecamatan Dalam Angka dengan memanfaatkan tata letak buku edisi sebelumnya sebagai acuan. Anda cukup mengisi data terbaru per sumber, mengganti bagian desain yang berubah tiap tahun, lalu menyusun buku PDF siap terbit untuk satu maupun seluruh kecamatan sekaligus.',
+      'Memakai tata letak buku edisi sebelumnya sebagai acuan. Isi data terbaru per sumber, perbarui desain halaman yang berganti tahun ini, lalu susun satu atau seluruh buku kecamatan sekaligus.',
     highlights: [
-      'Mengisi angka per sumber data lewat template Excel atau langsung di tabel aplikasi',
-      'Memperbarui otomatis angka tabel, tahun edisi, 14 grafik per buku, dan narasi ulasan',
-      'Menyusun banyak buku sekaligus dengan tata letak seragam mengikuti edisi sebelumnya'
+      'Isi angka lewat template Excel per sumber atau langsung di tabel aplikasi',
+      'Angka tabel, tahun edisi, 14 grafik per buku, dan ulasan terbarui otomatis',
+      'Susun satu atau banyak buku sekaligus dengan tata letak seragam'
     ],
-    outputs: ['Buku PDF A5', '14 Grafik', 'Seri Multi-Buku'],
+    outputs: ['Buku PDF A5', '14 Grafik', 'Multi-Buku'],
     benefits: [
-      'Mengurangi risiko salah salin angka berkat perhitungan jumlah, persentase, dan kepadatan secara otomatis.',
-      'Mempercepat pembaruan banyak buku wilayah secara bersamaan dari satu jendela kerja.',
-      'Menandai perubahan data mencolok dan paragraf ulasan yang perlu diperiksa sebelum dicetak.'
+      'Menghindari salah hitung karena jumlah, persentase, dan kepadatan dihitung otomatis oleh aplikasi.',
+      'Mempercepat penyusunan beberapa buku wilayah dari satu jendela kerja.',
+      'Menandai angka yang berubah drastis dan paragraf ulasan yang perlu diperiksa ulang.'
     ],
     features: [
       {
-        title: 'Pengisian data fleksibel per sumber',
+        title: 'Isian data fleksibel per sumber',
         description:
-          'Isi angka memakai template Excel yang diunduh per sumber data atau ketik langsung di tabel aplikasi, termasuk tempel blok Ctrl+V dari Excel dan simpan otomatis.'
+          'Isi data memakai template Excel per sumber atau ketik langsung di tabel aplikasi, termasuk salin-tempel blok Ctrl+V dari Excel.'
       },
       {
-        title: 'Pembaruan grafik dan ulasan otomatis',
+        title: 'Grafik dan ulasan otomatis',
         description:
-          'Menggambar ulang 14 grafik per buku mengikuti warna tema aktif serta mengganti angka di teks ulasan secara otomatis dengan penanda untuk kalimat yang perlu ditinjau.'
+          'Menggambar ulang 14 grafik per buku mengikuti warna tema aktif dan memperbarui angka di teks ulasan secara otomatis.'
       },
       {
-        title: 'Pengaturan desain edisi tahunan',
+        title: 'Desain edisi tahunan',
         description:
-          'Mengganti sampul depan, sampul belakang, pembatas bab A5, kata pengantar, tim penyusun, nomor katalog, dan keluarga warna tema lengkap dengan pratinjau langsung.'
+          'Ganti sampul, pembatas bab A5, kata pengantar, tim penyusun, nomor katalog, dan warna tema dengan pratinjau langsung.'
       },
       {
-        title: 'Penyusunan PDF satu atau semua wilayah',
+        title: 'Susun satu atau semua buku',
         description:
-          'Memperbarui seluruh angka tabel, menggeser tahun deret secara otomatis, dan menyusun satu buku maupun seluruh seri kecamatan ke folder Documents.'
+          'Memperbarui seluruh angka tabel, menggeser tahun deret otomatis, dan menyimpan buku PDF siap rilis ke folder Documents.'
       },
       {
         title: 'Pembaruan otomatis di aplikasi',
         description:
-          'Mendeteksi rilis versi terbaru dari GitHub Releases saat aplikasi dibuka sehingga pembaruan dapat dipasang tanpa mencari installer secara manual.'
+          'Menampilkan notifikasi saat versi terbaru terbit di GitHub Releases agar pembaruan bisa langsung dipasang.'
       }
     ],
     steps: [
       {
-        title: 'Isi angka terbaru per sumber',
-        description: 'Gunakan template Excel untuk setiap sumber data atau ketik langsung di tabel aplikasi; kolom jumlah dan persentase terhitung otomatis.'
+        title: 'Isi data per sumber',
+        description: 'Gunakan template Excel yang tersedia atau ketik langsung di tabel aplikasi; jumlah dan persentase terhitung otomatis.'
       },
       {
-        title: 'Sesuaikan desain dan ulasan',
-        description: 'Unggah sampul atau pembatas bab edisi baru, perbarui kata pengantar, tim penyusun, warna tema, lalu periksa ulasan dan grafik.'
+        title: 'Atur desain dan ulasan',
+        description: 'Unggah sampul atau pembatas bab baru, perbarui kata pengantar, tim penyusun, warna tema, dan cek ulasan.'
       },
       {
-        title: 'Susun buku PDF siap terbit',
-        description: 'Tinjau daftar pemeriksaan kesiapan lalu susun satu buku wilayah atau seluruh seri sekaligus.'
+        title: 'Susun buku PDF',
+        description: 'Periksa daftar kesiapan lalu jalankan penyusunan untuk satu wilayah atau seluruh seri buku sekaligus.'
       }
     ],
     requirements: [
       { label: 'Sistem operasi', value: 'Windows 10 atau Windows 11 (64-bit)' },
-      { label: 'Pemasangan', value: 'Tanpa hak Administrator, tanpa perlu memasang Python atau Adobe InDesign' },
-      { label: 'Koneksi internet', value: 'Bekerja luring di komputer lokal; internet hanya untuk pembaruan aplikasi atau sinkronisasi paket data' }
+      { label: 'Pemasangan', value: 'Tanpa hak Administrator, tanpa Python, tanpa Adobe InDesign' },
+      { label: 'Koneksi internet', value: 'Bekerja offline; internet hanya untuk cek pembaruan atau sinkronisasi paket data' }
     ],
     screenshots: [],
     icons: {
       light: '/icons/kcda-light.svg',
       dark: '/icons/kcda-dark.svg',
-      alt: 'Ikon aplikasi Otomasi KCDA berbentuk buku terbuka'
+      alt: 'Ikon Otomasi KCDA'
     },
     motif: 'kcda'
   }),
@@ -226,74 +232,75 @@ export const APPS: AppCatalogItem[] = [
     name: 'Otomasi Podes',
     shortName: 'Podes',
     category: 'Potensi desa',
-    tagline: 'Pengolahan data dan penyusunan buku Potensi Desa format B5',
+    flowLabel: 'Excel / DBF → 62 tabel & buku B5',
+    tagline: 'Olah data dan susun buku Potensi Desa format B5',
     summary:
-      'Mengolah data mentah maupun hasil olahan menjadi publikasi buku Potensi Desa ukuran B5 dalam format PDF siap cetak dan paket InDesign sekaligus.',
+      'Olah data mentah atau hasil SPSS menjadi 62 tabel, angka infografis, dan buku Potensi Desa B5 dalam format PDF siap rilis serta IDML.',
     overview:
-      'Otomasi Podes menggabungkan pengolahan data Potensi Desa, penyuntingan naskah dwibahasa, pengaturan desain halaman, dan penyusunan buku B5 ke dalam satu aplikasi desktop lokal. Berkas data mentah diproses sementara di komputer pengguna dan segera dibersihkan agar kerahasiaan data tetap terjaga.',
+      'Gabungkan pengolahan data Potensi Desa, penyuntingan naskah dwibahasa, pengaturan desain, dan penyusunan buku B5 dalam satu aplikasi desktop. Data mentah hanya diproses sementara di komputer Anda.',
     highlights: [
-      'Membaca data mikro mentah (Excel/DBF) atau hasil olahan SPSS menjadi 62 tabel utama',
-      'Menyusun ringkasan eksekutif dwibahasa dan angka infografis Bab 1–11 siap salin',
-      'Menghasilkan buku PDF B5 siap cetak sekaligus paket IDML tanpa perlu InDesign'
+      'Baca data mikro mentah (Excel/DBF) atau hasil SPSS jadi 62 tabel utama',
+      'Ringkasan eksekutif dwibahasa dan angka infografis Bab 1–11 siap salin',
+      'Keluaran ganda buku PDF B5 siap rilis dan paket IDML'
     ],
-    outputs: ['Buku PDF B5', '62 Tabel', 'Paket IDML'],
+    outputs: ['Buku PDF B5', '62 Tabel', 'IDML'],
     benefits: [
-      'Menyusun 62 tabel utama, lampiran, dan angka infografis langsung dari berkas mentah tanpa proses manual berulang.',
-      'Menyediakan mode latihan dengan data contoh agar pengguna baru bisa mencoba seluruh fitur dengan aman.',
-      'Menampilkan pratinjau halaman berhadapan langsung di aplikasi sebelum buku dicetak atau dibagikan.'
+      'Menghasilkan 62 tabel utama, lampiran, dan angka infografis langsung dari berkas mentah tanpa olah ulang manual.',
+      'Tersedia mode latihan dengan data contoh agar pengguna baru bisa mencoba seluruh fitur dengan aman.',
+      'Pratinjau halaman berhadapan tampil langsung di aplikasi sebelum buku dirilis.'
     ],
     features: [
       {
-        title: 'Dua jalur masukan data',
+        title: 'Dua jalur sumber data',
         description:
-          'Menerima data mikro mentah (Excel maupun pasangan berkas DBF) sekaligus Excel hasil olahan SPSS, lengkap dengan ekspor ulang Excel 62 tabel rapi.'
+          'Menerima data mentah (Excel maupun pasangan berkas DBF) sekaligus Excel hasil olahan SPSS, plus ekspor ulang Excel 62 tabel.'
       },
       {
         title: 'Angka infografis siap salin',
         description:
-          'Menghitung otomatis seluruh angka infografis Bab 1–11 dengan tombol salin per bab untuk ditempel ke aplikasi desain grafis.'
+          'Menghitung otomatis angka infografis Bab 1–11 dengan tombol salin per bab untuk ditempel ke aplikasi desain.'
       },
       {
         title: 'Desain B5 dan naskah dwibahasa',
         description:
-          'Mendukung unggahan 15 slot sampul dan pembatas bab B5, penyisipan PDF kuesioner, 8 preset warna tema, serta penyuntingan ringkasan eksekutif Bahasa Indonesia dan Inggris.'
+          'Atur 15 slot sampul dan pembatas B5, sisipkan PDF kuesioner, pilih 8 preset warna, dan sunting ringkasan Indonesia–Inggris.'
       },
       {
-        title: 'Keluaran ganda PDF B5 dan IDML',
+        title: 'PDF B5 dan paket IDML sekaligus',
         description:
-          'Menyusun buku PDF B5 siap cetak langsung tanpa InDesign, paket .idml lengkap dengan folder tautan, atau ekspor ulang lewat Adobe InDesign bila terpasang.'
+          'Susun buku PDF B5 langsung tanpa InDesign, buat paket .idml lengkap dengan folder tautan, atau ekspor lewat InDesign bila terpasang.'
       },
       {
-        title: 'Mode latihan dan struktur fleksibel',
+        title: 'Mode latihan dan pembaruan otomatis',
         description:
-          'Dilengkapi mode latihan ber-watermark contoh untuk simulasi serta konfigurasi tabel terpisah agar mudah diperbarui pada edisi mendatang.'
+          'Dilengkapi mode latihan ber-watermark contoh serta notifikasi pembaruan otomatis dari GitHub Releases di dalam aplikasi.'
       }
     ],
     steps: [
       {
-        title: 'Unggah dan periksa data',
-        description: 'Seret berkas data mentah (Excel atau DBF) maupun hasil olahan SPSS ke menu Data; tinjau angka tabel dan salin angka infografis bila perlu.'
+        title: 'Unggah dan cek data',
+        description: 'Seret berkas data mentah (Excel/DBF) atau olahan SPSS ke menu Data; tinjau tabel dan salin angka infografis bila perlu.'
       },
       {
         title: 'Atur desain dan naskah',
-        description: 'Ganti sampul atau pembatas bab edisi baru, pilih warna tema, sisipkan kuesioner, lalu tinjau ringkasan eksekutif dan kata pengantar.'
+        description: 'Ganti sampul atau pembatas bab baru, pilih warna tema, sisipkan kuesioner, dan periksa naskah dwibahasa.'
       },
       {
         title: 'Susun buku PDF atau IDML',
-        description: 'Periksa daftar kesiapan lalu jalankan penyusunan PDF B5, paket IDML, atau keduanya sekaligus ke folder Documents.'
+        description: 'Cek daftar kesiapan lalu buat PDF B5, paket IDML, atau keduanya sekaligus ke folder Documents.'
       }
     ],
     requirements: [
       { label: 'Sistem operasi', value: 'Windows 10 atau Windows 11 (64-bit)' },
-      { label: 'Pemasangan', value: 'Tanpa hak Administrator, tanpa perlu memasang Python, SPSS, atau Adobe InDesign' },
-      { label: 'Koneksi internet', value: 'Bekerja 100% luring di komputer lokal; data mentah tidak pernah diunggah ke server mana pun' },
-      { label: 'Perangkat lunak opsional', value: 'Adobe InDesign bila ingin menyunting paket .idml atau mengekspor PDF lewat InDesign' }
+      { label: 'Pemasangan', value: 'Tanpa hak Administrator, tanpa Python, tanpa SPSS, tanpa Adobe InDesign' },
+      { label: 'Koneksi internet', value: 'Bekerja offline; data mentah tidak pernah dikirim ke server mana pun' },
+      { label: 'Opsional', value: 'Adobe InDesign bila ingin menyunting paket .idml atau mengekspor lewat InDesign' }
     ],
     screenshots: [],
     icons: {
       light: '/icons/podes-light.svg',
       dark: '/icons/podes-dark.svg',
-      alt: 'Ikon aplikasi Otomasi Podes berbentuk pohon desa bergaya geometris lembut'
+      alt: 'Ikon Otomasi Podes'
     },
     motif: 'podes'
   })
